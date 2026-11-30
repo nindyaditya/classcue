@@ -43,6 +43,62 @@ document.querySelector('#flagGroup').addEventListener('click',event=>{event.curr
 document.addEventListener('click',event=>{const button=event.target.closest('#saveTeachingPlan');if(!button)return;button.textContent='Saved ✓';button.disabled=true;document.querySelector('#draftStatus').textContent='Saved just now · private to you';showToast('Saved to your private lesson plan.')});
 document.querySelectorAll('.private-reply').forEach(button=>button.addEventListener('click',event=>{event.currentTarget.textContent='Reply drafted ✓';showToast('Private reply draft created.')}));
 
+const jamieReplyKey = 'classcue.jamie.privateReply';
+const jamieReplyForm = document.querySelector('#jamieReplyForm');
+const jamieReplyText = document.querySelector('#jamieReplyText');
+const jamieReplyError = document.querySelector('#jamieReplyError');
+const writeJamieReply = document.querySelector('#writeJamieReply');
+
+function showJamieComposer(open) {
+  jamieReplyForm.hidden = !open;
+  writeJamieReply.setAttribute('aria-expanded', String(open));
+  jamieReplyError.hidden = true;
+  if (open) jamieReplyText.focus();
+  else writeJamieReply.focus();
+}
+
+function renderJamieReply(message) {
+  document.querySelector('#jamieSentMessage').textContent = message;
+  document.querySelector('#jamieReceivedMessage').textContent = message;
+  document.querySelector('#jamieSentReply').hidden = false;
+  document.querySelector('#jamieReplyNotice').hidden = false;
+  document.querySelector('#jamieReceivedReply').hidden = false;
+  document.querySelector('#jamieReplyStatus').textContent = 'Reply sent';
+  document.querySelector('#followupOpenCount').textContent = '1 open';
+  document.querySelector('#teacherNav [data-page="teacher-followups"] b').textContent = '1';
+  jamieReplyForm.hidden = true;
+  writeJamieReply.setAttribute('aria-expanded', 'false');
+  writeJamieReply.hidden = true;
+}
+
+writeJamieReply.addEventListener('click', () => showJamieComposer(true));
+document.querySelector('#cancelJamieReply').addEventListener('click', () => showJamieComposer(false));
+jamieReplyText.addEventListener('input', () => { jamieReplyError.hidden = true; });
+
+jamieReplyForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const message = jamieReplyText.value.trim();
+  if (!message) {
+    jamieReplyError.hidden = false;
+    jamieReplyText.focus();
+    return;
+  }
+  try {
+    sessionStorage.setItem(jamieReplyKey, message);
+  } catch {
+    // The demo still works until reload when browser storage is unavailable.
+  }
+  renderJamieReply(message);
+  showToast('Private reply sent to Jamie Lee.');
+});
+
+try {
+  const savedJamieReply = sessionStorage.getItem(jamieReplyKey);
+  if (savedJamieReply) renderJamieReply(savedJamieReply);
+} catch {
+  // Start with the demo request when browser storage is unavailable.
+}
+
 document.querySelector('#simulateImport').addEventListener('click',()=>{showToast('Demo record imported and ready for verification.');setTimeout(()=>showPage('staff-verify'),800)});
 const verifyCheckbox=document.querySelector('#verifyCheckbox');
 const confirmSupport=document.querySelector('#confirmSupport');

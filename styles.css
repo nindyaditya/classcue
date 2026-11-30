@@ -35,6 +35,21 @@
 .sidebar-backdrop{display:none}
 @media(max-width:780px){.app-shell{grid-template-columns:1fr}.sidebar{left:-300px;width:280px;padding:18px 14px 16px}.sidebar.open{left:0}.sidebar.open+.sidebar-backdrop{display:block;position:fixed;inset:76px 0 0;z-index:15;border:0;background:rgba(45,33,25,.34);backdrop-filter:blur(2px)}.role-label{margin-bottom:17px}.nav-item{min-height:47px}}
 
+/* Jamie's private reply */
+.reply-composer,
+.reply-sent { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream); }
+.reply-composer .reply-recipient { margin: 0; color: var(--ink); }
+.reply-composer textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); resize: vertical; }
+.reply-composer .reply-error { color: #96361c; }
+.reply-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+.reply-actions .text-button { padding: 10px 6px; }
+.reply-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; background: #e6eff7; }
+.reply-notice p { margin: 0; color: var(--muted); }
+.reply-notice[hidden] { display: none; }
+.student-private-reply { margin-bottom: 24px; border-left: 4px solid var(--blue); }
+.student-private-reply h2 { margin-top: 14px; }
+.reply-message { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+
 /* ClassCue wordmark */
 .classcue-brand {
   gap: 7px;
