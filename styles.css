@@ -46,7 +46,11 @@
 .reply-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; background: #e6eff7; }
 .reply-notice p { margin: 0; color: var(--muted); }
 .reply-notice[hidden] { display: none; }
-.student-private-reply { margin-bottom: 24px; border-left: 4px solid var(--blue); }
+.student-private-reply { border-left: 4px solid var(--blue); }
+.inbox-button { width: 100%; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.inbox-button:hover { background: #f3eee6; }
+.inbox-button[hidden] { display: none; }
+.inbox-item-text { display: flex; flex-direction: column; }
 .student-private-reply h2 { margin-top: 14px; }
 .reply-message { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
 

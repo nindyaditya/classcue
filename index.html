@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=private-reply" />
+  <link rel="stylesheet" href="styles.css?v=reply-inbox" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -48,7 +48,7 @@
         <div class="page-heading"><div><span class="eyebrow peach">Tuesday · November 23</span><h1>Good morning, Jamie.</h1><p>Here’s what needs your attention today.</p></div><div class="weather-doodle" aria-hidden="true">☀</div></div>
         <section class="panel reply-notice" id="jamieReplyNotice" aria-label="Private reply from Ms. Rivera" hidden>
           <div><span class="kicker">Private reply</span><h2>Ms. Rivera replied to your check-in</h2><p>Math 6A · Equivalent ratios</p></div>
-          <button class="schedule-action" type="button" data-page="student-updates">Read private reply</button>
+          <button class="schedule-action" type="button" data-page="student-updates" data-inbox-message="private">Read private reply</button>
         </section>
         <section class="attention-card"><div><span class="attention-icon">✦</span><div><small>Needs your attention</small><h2>Math check-in is open</h2><p>Math 6A · 9:10–10:00 · About 45 seconds</p></div></div><button class="primary-button" data-page="student-checkin-form">Start check-in</button></section>
         <div class="content-grid student-grid">
@@ -101,14 +101,23 @@
 
       <section class="page" id="student-updates">
         <div class="page-heading compact"><div><span class="eyebrow yellow-tag">Student</span><h1>Teacher updates</h1><p>Responses and materials connected to your lessons.</p></div></div>
+        <div class="content-grid updates-grid">
+          <section class="panel update-feed" aria-label="Teacher messages">
+            <button class="update-item inbox-button" type="button" id="jamieReplyItem" data-inbox-message="private" aria-controls="jamieReceivedReply" aria-pressed="false" hidden>
+              <span class="avatar dark" aria-hidden="true">MR</span><span class="inbox-item-text"><strong>Reply to your check-in</strong><small>Private reply · Ms. Rivera</small></span>
+            </button>
+            <button class="update-item inbox-button selected" type="button" data-inbox-message="class" aria-controls="classUpdateDetail" aria-pressed="true">
+              <span class="subject-icon orange" aria-hidden="true">÷</span><span class="inbox-item-text"><strong>A clearer first step</strong><small>Class update · Ms. Rivera</small></span>
+            </button>
+            <article class="update-item"><span class="subject-icon blue">Aa</span><div><strong>Argument outline example</strong><small>English · Ms. Patel · Today</small></div></article>
+            <article class="update-item"><span class="subject-icon green">⌁</span><div><strong>Your lab reflection</strong><small>Science · Mr. Chen · Monday</small></div></article>
+          </section>
         <article class="panel student-private-reply" id="jamieReceivedReply" hidden>
           <div class="message-head"><span class="avatar dark" aria-hidden="true">MR</span><div><strong>Ms. Rivera</strong><small>Math 6A · Equivalent ratios</small></div><span class="status update">Private reply</span></div>
           <h2>A reply to your check-in</h2>
           <p class="reply-message" id="jamieReceivedMessage"></p>
         </article>
-        <div class="content-grid updates-grid">
-          <section class="panel update-feed"><article class="update-item selected"><span class="subject-icon orange">÷</span><div><strong>A clearer first step</strong><small>Math · Ms. Rivera · Today</small></div><span class="unread-dot"></span></article><article class="update-item"><span class="subject-icon blue">Aa</span><div><strong>Argument outline example</strong><small>English · Ms. Patel · Today</small></div></article><article class="update-item"><span class="subject-icon green">⌁</span><div><strong>Your lab reflection</strong><small>Science · Mr. Chen · Monday</small></div></article></section>
-          <article class="panel message-panel"><div class="message-head"><span class="avatar dark">MR</span><div><strong>Ms. Rivera</strong><small>Class update · Equivalent ratios</small></div><span class="status update">Class update</span></div><h2>A clearer first step for Question 2</h2><p>Before independent practice, we’ll walk through the first step together. Start with the pair you already know, then place it on matching tick marks.</p><div class="example-box"><span>STEP 1</span><div><strong>Write the known pair first</strong><p>2 cups of oats ↔ 3 scoops of mix</p></div><div class="mini-number-line"><i></i><i></i><i></i></div></div><button class="attachment-button"><span>PDF</span><div><strong>Open labeled example</strong><small>1-page adapted material</small></div></button><div class="helped-box"><strong>Did this help you start?</strong><div><button class="feedback-button" data-feedback="Helped">✓ Helped</button><button class="feedback-button" data-feedback="Still unclear">? Still unclear</button></div></div></article>
+          <article class="panel message-panel" id="classUpdateDetail"><div class="message-head"><span class="avatar dark">MR</span><div><strong>Ms. Rivera</strong><small>Class update · Equivalent ratios</small></div><span class="status update">Class update</span></div><h2>A clearer first step for Question 2</h2><p>Before independent practice, we’ll walk through the first step together. Start with the pair you already know, then place it on matching tick marks.</p><div class="example-box"><span>STEP 1</span><div><strong>Write the known pair first</strong><p>2 cups of oats ↔ 3 scoops of mix</p></div><div class="mini-number-line"><i></i><i></i><i></i></div></div><button class="attachment-button"><span>PDF</span><div><strong>Open labeled example</strong><small>1-page adapted material</small></div></button><div class="helped-box"><strong>Did this help you start?</strong><div><button class="feedback-button" data-feedback="Helped">✓ Helped</button><button class="feedback-button" data-feedback="Still unclear">? Still unclear</button></div></div></article>
         </div>
       </section>
 
@@ -170,6 +179,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle"><div class="modal-card"><button class="modal-close" aria-label="Close">×</button><span class="eyebrow peach">Ready for students</span><h1 id="qrTitle">Equivalent ratios</h1><p>Period 2 · Math 6A</p><div class="fake-qr large">${'<i></i>'.repeat(25)}</div><strong>Scan to open today’s check-in</strong><code>classbridge.school/c/ratio-p2</code></div></div>
-  <script src="app.js?v=private-reply"></script>
+  <script src="app.js?v=reply-inbox"></script>
 </body>
 </html>

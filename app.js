@@ -48,6 +48,25 @@ const jamieReplyForm = document.querySelector('#jamieReplyForm');
 const jamieReplyText = document.querySelector('#jamieReplyText');
 const jamieReplyError = document.querySelector('#jamieReplyError');
 const writeJamieReply = document.querySelector('#writeJamieReply');
+const privateReplyItem = document.querySelector('#jamieReplyItem');
+const privateReplyDetail = document.querySelector('#jamieReceivedReply');
+const classUpdateDetail = document.querySelector('#classUpdateDetail');
+const inboxItems = document.querySelectorAll('.inbox-button');
+
+function selectInboxMessage(message) {
+  const showPrivate = message === 'private' && !privateReplyItem.hidden;
+  privateReplyDetail.hidden = !showPrivate;
+  classUpdateDetail.hidden = showPrivate;
+  inboxItems.forEach(item => {
+    const selected = item.dataset.inboxMessage === (showPrivate ? 'private' : 'class');
+    item.classList.toggle('selected', selected);
+    item.setAttribute('aria-pressed', String(selected));
+  });
+}
+
+document.querySelectorAll('[data-inbox-message]').forEach(button => {
+  button.addEventListener('click', () => selectInboxMessage(button.dataset.inboxMessage));
+});
 
 function showJamieComposer(open) {
   jamieReplyForm.hidden = !open;
@@ -62,7 +81,8 @@ function renderJamieReply(message) {
   document.querySelector('#jamieReceivedMessage').textContent = message;
   document.querySelector('#jamieSentReply').hidden = false;
   document.querySelector('#jamieReplyNotice').hidden = false;
-  document.querySelector('#jamieReceivedReply').hidden = false;
+  privateReplyItem.hidden = false;
+  selectInboxMessage('private');
   document.querySelector('#jamieReplyStatus').textContent = 'Reply sent';
   document.querySelector('#followupOpenCount').textContent = '1 open';
   document.querySelector('#teacherNav [data-page="teacher-followups"] b').textContent = '1';
