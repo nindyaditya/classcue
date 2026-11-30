@@ -172,7 +172,7 @@ try {
   // Start with the demo request when browser storage is unavailable.
 }
 
-document.querySelector('#simulateImport').addEventListener('click',()=>{showToast('Demo record imported and ready for verification.');setTimeout(()=>showPage('staff-verify'),800)});
+document.querySelector('#simulateImport').addEventListener('click',()=>{showToast('Record imported and ready for verification.');setTimeout(()=>showPage('staff-verify'),800)});
 const verifyCheckbox=document.querySelector('#verifyCheckbox');
 const confirmSupport=document.querySelector('#confirmSupport');
 verifyCheckbox.addEventListener('change',()=>confirmSupport.disabled=!verifyCheckbox.checked);
