@@ -44,10 +44,17 @@ document.addEventListener('click',event=>{const button=event.target.closest('#sa
 document.querySelectorAll('.private-reply').forEach(button=>button.addEventListener('click',event=>{event.currentTarget.textContent='Reply drafted ✓';showToast('Private reply draft created.')}));
 
 const jamieReplyKey = 'classcue.jamie.privateReply';
+const jamieReplyRecordKey = 'classcue.jamie.privateReplyRecord';
 const jamieReplyForm = document.querySelector('#jamieReplyForm');
 const jamieReplyText = document.querySelector('#jamieReplyText');
 const jamieReplyError = document.querySelector('#jamieReplyError');
-const writeJamieReply = document.querySelector('#writeJamieReply');
+const jamieReplyFile = document.querySelector('#jamieReplyFile');
+const jamieReplyFileDraft = document.querySelector('#jamieReplyFileDraft');
+const jamieReplyFileName = document.querySelector('#jamieReplyFileName');
+const jamieReplyButtons = document.querySelectorAll('[data-jamie-reply]');
+let activeJamieReplyButton;
+let jamieReplyRecord;
+let draftPdfName = '';
 const privateReplyItem = document.querySelector('#jamieReplyItem');
 const privateReplyDetail = document.querySelector('#jamieReceivedReply');
 const classUpdateDetail = document.querySelector('#classUpdateDetail');
@@ -68,17 +75,38 @@ document.querySelectorAll('[data-inbox-message]').forEach(button => {
   button.addEventListener('click', () => selectInboxMessage(button.dataset.inboxMessage));
 });
 
-function showJamieComposer(open) {
-  jamieReplyForm.hidden = !open;
-  writeJamieReply.setAttribute('aria-expanded', String(open));
-  jamieReplyError.hidden = true;
-  if (open) jamieReplyText.focus();
-  else writeJamieReply.focus();
+function setDraftPdfName(name) {
+  draftPdfName = name;
+  jamieReplyFileName.textContent = name;
+  jamieReplyFileDraft.hidden = !name;
 }
 
-function renderJamieReply(message) {
-  document.querySelector('#jamieSentMessage').textContent = message;
-  document.querySelector('#jamieReceivedMessage').textContent = message;
+function openJamieComposer(button) {
+  activeJamieReplyButton = button;
+  document.getElementById(button.dataset.jamieReply).append(jamieReplyForm);
+  jamieReplyForm.hidden = false;
+  jamieReplyButtons.forEach(item => item.setAttribute('aria-expanded', String(item === button)));
+  jamieReplyError.hidden = true;
+  jamieReplyText.focus();
+}
+
+function closeJamieComposer() {
+  jamieReplyForm.hidden = true;
+  activeJamieReplyButton?.setAttribute('aria-expanded', 'false');
+  activeJamieReplyButton?.focus();
+}
+
+function renderJamieReply(record) {
+  jamieReplyRecord = record;
+  jamieReplyText.value = record.message;
+  jamieReplyFile.value = '';
+  setDraftPdfName(record.pdfName);
+  document.querySelector('#jamieSentMessage').textContent = record.message;
+  document.querySelector('#jamieReceivedMessage').textContent = record.message;
+  document.querySelectorAll('[data-jamie-sent-file]').forEach(label => {
+    label.querySelector('span').textContent = record.pdfName;
+    label.hidden = !record.pdfName;
+  });
   document.querySelector('#jamieSentReply').hidden = false;
   document.querySelector('#jamieReplyNotice').hidden = false;
   privateReplyItem.hidden = false;
@@ -86,35 +114,60 @@ function renderJamieReply(message) {
   document.querySelector('#jamieReplyStatus').textContent = 'Reply sent';
   document.querySelector('#followupOpenCount').textContent = '1 open';
   document.querySelector('#teacherNav [data-page="teacher-followups"] b').textContent = '1';
-  jamieReplyForm.hidden = true;
-  writeJamieReply.setAttribute('aria-expanded', 'false');
-  writeJamieReply.hidden = true;
+  jamieReplyButtons.forEach(button => { button.textContent = 'Edit private reply'; });
 }
 
-writeJamieReply.addEventListener('click', () => showJamieComposer(true));
-document.querySelector('#cancelJamieReply').addEventListener('click', () => showJamieComposer(false));
+jamieReplyButtons.forEach(button => button.addEventListener('click', () => openJamieComposer(button)));
+document.querySelector('#cancelJamieReply').addEventListener('click', () => {
+  jamieReplyText.value = jamieReplyRecord?.message ?? jamieReplyText.defaultValue;
+  jamieReplyFile.value = '';
+  setDraftPdfName(jamieReplyRecord?.pdfName ?? '');
+  closeJamieComposer();
+});
 jamieReplyText.addEventListener('input', () => { jamieReplyError.hidden = true; });
+jamieReplyFile.addEventListener('change', () => {
+  const file = jamieReplyFile.files[0];
+  if (!file) return;
+  if (!/\.pdf$/i.test(file.name)) {
+    jamieReplyFile.value = '';
+    jamieReplyError.textContent = 'Choose a PDF file.';
+    jamieReplyError.hidden = false;
+    return;
+  }
+  jamieReplyError.hidden = true;
+  setDraftPdfName(file.name);
+  jamieReplyFile.value = '';
+});
+document.querySelector('#removeJamieReplyFile').addEventListener('click', () => {
+  setDraftPdfName('');
+  jamieReplyFile.focus();
+});
 
 jamieReplyForm.addEventListener('submit', event => {
   event.preventDefault();
   const message = jamieReplyText.value.trim();
   if (!message) {
+    jamieReplyError.textContent = 'Write a message before sending.';
     jamieReplyError.hidden = false;
     jamieReplyText.focus();
     return;
   }
+  const record = {message, pdfName: draftPdfName};
   try {
-    sessionStorage.setItem(jamieReplyKey, message);
+    sessionStorage.setItem(jamieReplyRecordKey, JSON.stringify(record));
   } catch {
     // The demo still works until reload when browser storage is unavailable.
   }
-  renderJamieReply(message);
+  renderJamieReply(record);
+  closeJamieComposer();
   showToast('Private reply sent to Jamie Lee.');
 });
 
 try {
-  const savedJamieReply = sessionStorage.getItem(jamieReplyKey);
-  if (savedJamieReply) renderJamieReply(savedJamieReply);
+  const record = JSON.parse(sessionStorage.getItem(jamieReplyRecordKey));
+  const legacyMessage = sessionStorage.getItem(jamieReplyKey);
+  if (record) renderJamieReply(record);
+  else if (legacyMessage) renderJamieReply({message: legacyMessage, pdfName: ''});
 } catch {
   // Start with the demo request when browser storage is unavailable.
 }

@@ -53,6 +53,16 @@
 .inbox-item-text { display: flex; flex-direction: column; }
 .student-private-reply h2 { margin-top: 14px; }
 .reply-message { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.reply-inline-action { min-width: 0; max-width: 100%; }
+.reply-file, .reply-file-draft { background: #eee8df; border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; }
+.reply-file > span { display: block; }
+.reply-file-draft:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.reply-file-draft > span { min-width: 0; }
+.reply-composer input[type="file"] { max-width: 100%; margin-top: 6px; }
+.reply-composer .reply-file-hint { margin: 4px 0 8px; }
+@media (max-width: 780px) {
+  .originals article:has(.reply-inline-action) { flex-wrap: wrap; }
+}
 
 /* ClassCue wordmark */
 .classcue-brand {
